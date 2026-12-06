@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Squad — Official Invite Portal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar-inner {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-pill {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 22px 16px 56px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h1 span { color: var(--indigo); }
+    .lead {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      text-align: center;
+    }
+    .metric strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--indigo);
+    }
+    .metric span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+    .rule:last-child { margin-bottom: 0; }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    input, select {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--indigo);
+      background: #ffffff;
+    }
+    .pledge {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 14px 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pledge input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--indigo);
+    }
+    .btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--indigo);
+      color: #ffffff;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .vip-card {
+      display: none;
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-top: 10px;
+      box-shadow: 0 14px 30px rgba(79, 70, 229, 0.25);
+    }
+    .vip-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .vip-name {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .vip-info {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .btn-green {
+      background: #10b981;
+      color: #022c22;
+      margin-bottom: 10px;
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 14px;
+      padding: 13px;
+    }
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">⚡ CREATOR SQUAD</div>
+      <div class="live-pill">● 83/100 SPOTS FILLED</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-tag">BATCH #01 • INVITE-ONLY COMMUNITY</div>
+    <h1>100 Serious Creators. <span>Real Watch Time.</span></h1>
+    <p class="lead">
+      Koi fake sub-for-sub nahi. Jab video upload hone ke shuru ke 10 minute mein 100 real creators poora watch time aur genuine comment dete hain, toh algorithm khud video ko push karta hai.
+    </p>
+
+    <div class="metrics">
+      <div class="metric">
+        <strong>100</strong>
+        <span>Real Creators</span>
+      </div>
+      <div class="metric">
+        <strong>10 Min</strong>
+        <span>Golden Boost</span>
+      </div>
+      <div class="metric">
+        <strong>0%</strong>
+        <span>Fake Spam</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Squad Join Karne Ki Shart</h2>
+      <div class="rule"><span>✅</span><span>Nayi video aate hi full watch time aur genuine comment dena hoga.</span></div>
+      <div class="rule"><span>✅</span><span>Dusron se jalne ke bajaye ek-dusre ko genuinely support karna hoga.</span></div>
+      <div class="rule"><span>❌</span><span>Fake sub-for-sub ya inactive rehne par turant remove kar diya jayega.</span></div>
+    </div>
+
+    <div class="card" id="applyCard">
+      <h2>Apna VIP Squad Pass Banayein</h2>
+      <form id="joinForm">
+        <div class="field">
+          <label for="creatorName">Aapka Naam</label>
+          <input type="text" id="creatorName" placeholder="Jaise: Rahul Verma" required />
+        </div>
+        <div class="field">
+          <label for="instaHandle">Instagram Username</label>
+          <input type="text" id="instaHandle" placeholder="@aapka_username" required />
+        </div>
+        <div class="field">
+          <label for="niche">Aapki Category (Niche)</label>
+          <select id="niche" required>
+            <option value="">Category chunein...</option>
+            <option value="Tech & AI">Tech & AI</option>
+            <option value="Edits & Motion">Edits & Motion</option>
+            <option value="Vlogs & Lifestyle">Vlogs & Lifestyle</option>
+            <option value="Finance & Business">Finance & Business</option>
+            <option value="Motivation & Study">Motivation & Study</option>
+            <option value="Gaming & Entertainment">Gaming & Entertainment</option>
+          </select>
+        </div>
+        <div class="pledge">
+          <input type="checkbox" id="pledgeBox" required />
+          <label for="pledgeBox" style="margin:0; font-weight:500;">
+            Main promise karta/karti hoon ki main Squad ke har creator ki video ko genuinely watch aur support karunga/karungi.
+          </label>
+        </div>
+        <button type="submit" class="btn">🚀 Generate My VIP Squad Pass</button>
+      </form>
+    </div>
+
+    <div class="vip-card" id="vipCard">
+      <div class="vip-badge" id="passId">VIP PASS #SQUAD-084</div>
+      <div class="vip-name" id="passName">Creator Name</div>
+      <div class="vip-info" id="passInfo">@username • Tech & AI</div>
+      <button class="btn btn-green" id="copyDmBtn">📋 Copy Pass (Instagram DM Mein Bhejein)</button>
+      <button class="btn btn-ghost" id="groupBtn">📲 Open Squad Group Link</button>
+      <div class="note" id="statusNote">Pass copy karke Instagram par "SQUAD" ke saath DM karein!</div>
+    </div>
+
+    <footer>Creator Squad • Built for Organic Creator Growth</footer>
+  </div>
+
+  <script>
+    // Optional: Baad mein yahan apna Telegram ya WhatsApp group link daal sakte ho:
+    const GROUP_INVITE_URL = "";
+
+    const joinForm = document.getElementById("joinForm");
+    const applyCard = document.getElementById("applyCard");
+    const vipCard = document.getElementById("vipCard");
+    const copyDmBtn = document.getElementById("copyDmBtn");
+    const groupBtn = document.getElementById("groupBtn");
+    const statusNote = document.getElementById("statusNote");
+
+    let dmMessage = "";
+
+    joinForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("creatorName").value.trim();
+      let handle = document.getElementById("instaHandle").value.trim();
+      if (!handle.startsWith("@")) handle = "@" + handle;
+      const niche = document.getElementById("niche").value;
+      const spot = Math.floor(84 + Math.random() * 14);
+      const passCode = "SQUAD-0" + spot;
+
+      document.getElementById("passId").textContent = "VIP PASS #" + passCode;
+      document.getElementById("passName").textContent = name;
+      document.getElementById("passInfo").textContent = handle + " • " + niche;
+
+      dmMessage = `Hi! Maine Creator Squad Pass generate kar liya hai:\nPass: #${passCode}\nName: ${name}\nInstagram: ${handle}\nNiche: ${niche}`;
+
+      applyCard.style.display = "none";
+      vipCard.style.display = "block";
+    });
+
+    copyDmBtn.addEventListener("click", function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(dmMessage);
+      }
+      copyDmBtn.textContent = "✅ Pass Copy Ho Gaya! Ab DM Karein";
+      statusNote.textContent = "Copied! Ab Instagram par jaakar paste karke bhej dein.";
+    });
+
+    groupBtn.addEventListener("click", function () {
+      if (GROUP_INVITE_URL) {
+        window.open(GROUP_INVITE_URL, "_blank");
+      } else {
+        if (navigator.clipboard) navigator.clipboard.writeText(dmMessage);
+        statusNote.textContent = "Group invite ke liye upar wala Pass copy karke Instagram par DM karein!";
+      }
+    });
+  </script>
+</body>
+</html>
